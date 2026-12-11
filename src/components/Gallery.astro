@@ -72,10 +72,17 @@ const full = await Promise.all(
     cursor: pointer;
     /* no descender gap under the image */
     line-height: 0;
-    transition: border-color .18s ease;
+    /* the hover ring: an outline, so it takes no layout space and isn't
+       clipped by the overflow:hidden above. Transparent at rest so the
+       colour can ease in. */
+    outline: 3px solid transparent;
+    transition: border-color .18s ease, outline-color .18s ease;
   }
   .shot:hover,
-  .shot:focus-visible { border-color: rgba(242, 255, 247, .45); }
+  .shot:focus-visible {
+    border-color: transparent;
+    outline-color: var(--accent);
+  }
 
   .shot__img {
     display: block;

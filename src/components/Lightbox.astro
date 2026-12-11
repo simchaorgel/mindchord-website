@@ -66,6 +66,7 @@
     --lb-bottom: 52px;
     --lb-gutter: 96px;     /* clears the arrows sitting either side */
     --lb-arrows-h: 0px;    /* they are beside the image, not under it */
+    --lb-lift: 0px;        /* space under the arrow row (phones only) */
     --lb-box: 40px;        /* the circle all three controls share */
     --lb-icon: 24px;       /* the arrows' glyph */
     --lb-close-icon: 20px; /* the X, drawn smaller inside the same circle */
@@ -123,8 +124,8 @@
     max-width: 100%;
     /* vh first as the fallback; dvh so the cap follows a retracting toolbar,
        the same reason the dialog itself is sized in dvh. */
-    max-height: calc(100vh - var(--lb-top) - var(--lb-bottom) - var(--lb-arrows-h));
-    max-height: calc(100dvh - var(--lb-top) - var(--lb-bottom) - var(--lb-arrows-h));
+    max-height: calc(100vh - var(--lb-top) - var(--lb-bottom) - var(--lb-arrows-h) - var(--lb-lift));
+    max-height: calc(100dvh - var(--lb-top) - var(--lb-bottom) - var(--lb-arrows-h) - var(--lb-lift));
     border-radius: 3px;
   }
 
@@ -229,6 +230,10 @@
       --lb-bottom: 4px;
       --lb-gutter: 12px;
       --lb-arrows-h: 54px;
+      /* Lifts the arrow row off the bottom edge, clear of the thumb's resting
+         spot and the home indicator. Taken out of the image's cap above, so
+         the image gives up the height rather than overlapping the arrows. */
+      --lb-lift: calc(36px + env(safe-area-inset-bottom, 0px));
       --lb-box: 38px;
       --lb-icon: 22px;
       --lb-close-icon: 18px;
@@ -240,6 +245,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr var(--lb-arrows-h);
+      padding-bottom: var(--lb-lift);
     }
     .lb__stage { grid-column: 1 / -1; grid-row: 1; }
     .lb__step {
@@ -248,8 +254,8 @@
       grid-row: 2;
       align-self: center;
     }
-    .lb__step--prev { grid-column: 1; justify-self: end; margin-right: 14px; }
-    .lb__step--next { grid-column: 2; justify-self: start; margin-left: 14px; }
+    .lb__step--prev { grid-column: 1; justify-self: end; margin-right: 32px; }
+    .lb__step--next { grid-column: 2; justify-self: start; margin-left: 32px; }
     .lb__close { top: 10px; }
   }
 </style>
@@ -387,6 +393,45 @@
     }
     // Esc is the dialog's own, and fires 'close' below
   });
+
+  /* Swipe to step, for touch. Touch events rather than pointer events: a
+     touch pointer can be cancelled mid-gesture by the browser's own panning,
+     whereas touchend always arrives. Only a clearly horizontal stroke counts,
+     so a vertical drag or a sloppy tap does nothing. Swiping left brings the
+     next image in from the right, as in every photo viewer. A moved touch
+     does not produce a click, so a swipe over the surround won't close it. */
+  const SWIPE_MIN = 50;
+  let touchX = 0;
+  let touchY = 0;
+  let tracking = false;
+
+  document.addEventListener(
+    'touchstart',
+    (event) => {
+      tracking =
+        !!dialog()?.open &&
+        event.touches.length === 1 &&
+        !!(event.target as Element | null)?.closest('.lb');
+      if (!tracking) return;
+      touchX = event.touches[0].clientX;
+      touchY = event.touches[0].clientY;
+    },
+    { passive: true },
+  );
+
+  document.addEventListener(
+    'touchend',
+    (event) => {
+      if (!tracking) return;
+      tracking = false;
+      const t = event.changedTouches[0];
+      const dx = t.clientX - touchX;
+      const dy = t.clientY - touchY;
+      if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      step(dx < 0 ? 1 : -1);
+    },
+    { passive: true },
+  );
 
   // Fires however it was dismissed, Esc included. The dialog restores focus
   // to the opener by itself, so there is nothing to do about that here.
