@@ -6,12 +6,12 @@ import Gallery from '../components/Gallery.astro';
 import type { Shot } from '../components/Gallery.astro';
 import SectionNav from '../components/SectionNav.astro';
 import type { Section } from '../components/SectionNav.astro';
-import shot1 from '../assets/app-screenshot-1.jpg';
-import shot2 from '../assets/app-screenshot-2.jpg';
-import shot3 from '../assets/app-screenshot-3.jpg';
-import shot4 from '../assets/app-screenshot-4.jpg';
-import shot5 from '../assets/app-screenshot-5.jpg';
-import shot6 from '../assets/app-screenshot-6.jpg';
+import shot1 from '../assets/app-screenshot-1.png';
+import shot2 from '../assets/app-screenshot-2.png';
+import shot3 from '../assets/app-screenshot-3.png';
+import shot4 from '../assets/app-screenshot-4.png';
+import shot5 from '../assets/app-screenshot-5.png';
+import shot6 from '../assets/app-screenshot-6.png';
 import dash1 from '../assets/dash-1.png';
 import dash2 from '../assets/dash-2.png';
 import dash3 from '../assets/dash-3.png';
@@ -39,21 +39,21 @@ const sections: Section[] = [
    thumbnail's alt rather than carrying a second copy, so there is one place
    to change any of them. */
 const shots: Shot[] = [
-  { src: shot1, alt: 'The sign-in screen, asking for an email address to send a code to.' },
-  { src: shot2, alt: 'A session running, with a slow teal cloud as feedback and the time left below.' },
-  { src: shot3, alt: 'Video feedback during calibration: aerial footage of a glacier and river valley.' },
-  { src: shot4, alt: 'An interactive visualisation: magenta and violet ribbons across a black field.' },
-  { src: shot5, alt: 'An interactive visualisation: a magenta web radiating from a bright centre.' },
-  { src: shot6, alt: 'The Live EEG Plots screen: raw channel traces above a band powers chart.' },
+  { src: shot1, alt: 'Sign-in screen' },
+  { src: shot2, alt: 'Home screen' },
+  { src: shot3, alt: 'Video feedback' },
+  { src: shot4, alt: 'Interactive visualisation' },
+  { src: shot5, alt: 'Interactive visualisation' },
+  { src: shot6, alt: 'Live EEG plots' },
 ];
 
 const dashShots: Shot[] = [
-  { src: dash1, alt: 'The provider dashboard: a sessions chart above a list of clients needing attention.' },
-  { src: dash2, alt: 'The organisation page: headline client, clinician and session counts above a growth chart.' },
-  { src: dash3, alt: "A client's page, listing each protocol assigned to them with its bands and channels." },
-  { src: dash4, alt: 'The protocol editor, on the step where frequency bands are set to reward or inhibit.' },
-  { src: dash5, alt: 'The dialog for issuing a client an offline licence, with the machine it is tied to.' },
-  { src: dash6, alt: "A client's completed sessions, each with its duration, time above threshold and best streak." },
+  { src: dash1, alt: 'Provider dashboard' },
+  { src: dash2, alt: 'Organisation overview' },
+  { src: dash3, alt: 'Client protocols' },
+  { src: dash4, alt: 'Protocol editor' },
+  { src: dash5, alt: 'Offline licence' },
+  { src: dash6, alt: 'Session history' },
 ];
 
 ---
